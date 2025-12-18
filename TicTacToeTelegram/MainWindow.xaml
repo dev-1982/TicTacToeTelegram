@@ -1,0 +1,107 @@
+﻿<Window x:Class="TicTacToeTelegram.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Крестики-нолики" Height="520" Width="420"
+        WindowStartupLocation="CenterScreen"
+        Background="#FFF9F7FA">
+
+    <Window.Resources>
+        <!-- Цвета -->
+        <SolidColorBrush x:Key="Primary" Color="#FF7E6DA1"/>
+        <SolidColorBrush x:Key="Accent"  Color="#FFB6A6C9"/>
+        <SolidColorBrush x:Key="Soft"    Color="#FFDCD5E8"/>
+
+        <!-- Стиль кнопки с Border для скругления -->
+        <Style x:Key="BoardButtonStyle" TargetType="Button">
+            <Setter Property="FontSize" Value="36"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#FF4A3F62"/>
+            <Setter Property="Background" Value="{StaticResource Soft}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Accent}"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border CornerRadius="12"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="BorderBrush" Value="{StaticResource Primary}"/>
+                                <Setter Property="Background" Value="#FFF0ECF7"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#FFE6E0F0"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Foreground" Value="#FF9C8FB8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <TextBlock Text="Крестики‑нолики" FontSize="28" FontWeight="Bold"
+                   Foreground="{StaticResource Primary}" Margin="0,0,0,8"/>
+
+        <!-- Статус -->
+        <TextBlock x:Name="StatusText" Grid.Row="1" Text="Ваш ход: X"
+                   FontSize="16" Foreground="#FF5E517C" Margin="0,0,0,16"/>
+
+        <!-- Игровое поле -->
+        <UniformGrid Grid.Row="2" Rows="3" Columns="3" Margin="0,0,0,16">
+            <Button x:Name="B0" Style="{StaticResource BoardButtonStyle}" Click="Cell_Click"/>
+            <Button x:Name="B1" Style="{StaticResource BoardButtonStyle}" Click="Cell_Click"/>
+            <Button x:Name="B2" Style="{StaticResource BoardButtonStyle}" Click="Cell_Click"/>
+            <Button x:Name="B3" Style="{StaticResource BoardButtonStyle}" Click="Cell_Click"/>
+            <Button x:Name="B4" Style="{StaticResource BoardButtonStyle}" Click="Cell_Click"/>
+            <Button x:Name="B5" Style="{StaticResource BoardButtonStyle}" Click="Cell_Click"/>
+            <Button x:Name="B6" Style="{StaticResource BoardButtonStyle}" Click="Cell_Click"/>
+            <Button x:Name="B7" Style="{StaticResource BoardButtonStyle}" Click="Cell_Click"/>
+            <Button x:Name="B8" Style="{StaticResource BoardButtonStyle}" Click="Cell_Click"/>
+        </UniformGrid>
+
+        <!-- Результат -->
+        <StackPanel Grid.Row="3" Orientation="Vertical" Margin="0,0,0,12">
+            <TextBlock x:Name="ResultText" FontSize="18" Foreground="{StaticResource Primary}" Visibility="Collapsed"/>
+            <Border x:Name="PromoBorder" Visibility="Collapsed" Background="#FFF7F4FB"
+                    BorderBrush="{StaticResource Accent}" BorderThickness="1"
+                    CornerRadius="10" Padding="10" Margin="0,8,0,0">
+                <StackPanel>
+                    <TextBlock Text="Ваш промокод:" FontSize="16" Foreground="#FF5E517C"/>
+                    <TextBlock x:Name="PromoCodeText" FontSize="24" FontWeight="Bold" Foreground="{StaticResource Primary}"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- Кнопки управления -->
+        <StackPanel Grid.Row="4" Orientation="Horizontal">
+            <Button x:Name="RestartBtn" Content="Сыграть ещё раз" Click="Restart_Click"
+                    Background="{StaticResource Primary}" Foreground="White"
+                    BorderBrush="{StaticResource Primary}" Padding="12,6"
+                    FontWeight="SemiBold" Visibility="Collapsed" Margin="0,0,8,0"/>
+            <Button x:Name="NewGameBtn" Content="Новая игра" Click="Restart_Click"
+                    Background="{StaticResource Accent}" Foreground="White"
+                    BorderBrush="{StaticResource Accent}" Padding="12,6"
+                    FontWeight="SemiBold"/>
+        </StackPanel>
+    </Grid>
+</Window>
